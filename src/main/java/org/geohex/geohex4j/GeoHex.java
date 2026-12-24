@@ -137,7 +137,10 @@ public class GeoHex {
         double h_y = 0;
 
         String h_dec9 = new StringBuffer("").append(h_key.indexOf(code.charAt(0)) * 30 + h_key.indexOf(code.charAt(1))).append(code.substring(2)).toString();
-        if (regMatch(h_dec9.charAt(0), INC15) && regMatch(h_dec9.charAt(1), EXC125) && regMatch(h_dec9.charAt(2), EXC125)) {
+        if (h_dec9.length() >= 3
+                && regMatch(h_dec9.charAt(0), INC15)
+                && regMatch(h_dec9.charAt(1), EXC125)
+                && regMatch(h_dec9.charAt(2), EXC125)) {
             if (h_dec9.charAt(0) == '5') {
                 h_dec9 = "7" + h_dec9.substring(1, h_dec9.length());
             } else if (h_dec9.charAt(0) == '1') {

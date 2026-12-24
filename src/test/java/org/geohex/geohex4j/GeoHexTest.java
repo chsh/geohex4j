@@ -52,6 +52,19 @@ public class GeoHexTest {
     }
 
     @Test
+    public void decodeLevelZeroPolarZoneCode() {
+        GeoHex.Zone expected = GeoHex.getZoneByLocation(-82.6, -58.7, 0);
+        assertEquals("Bc", expected.code);
+
+        GeoHex.Zone decoded = GeoHex.decode(expected.code);
+        assertEquals(expected.code, decoded.code);
+        assertEquals(expected.x, decoded.x);
+        assertEquals(expected.y, decoded.y);
+        assertLatitude(expected.lat, decoded.lat);
+        assertLongitude(expected.lon, decoded.lon);
+    }
+
+    @Test
     public void getZoneByLocation() throws IOException {
         for (String[] v : parseCsv("test-files/testdata_getZoneByLocation_v3.2.csv")) {
             double lat = Double.parseDouble(v[0]);
